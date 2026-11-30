@@ -1,3 +1,58 @@
+<!-- অর্ডার ফর্ম সেকশন শুরু -->
+<div class="uid-box" style="margin-top: 25px; background: #142c20; padding: 20px; border-radius: 10px; border: 1px solid #38e68c;">
+  <h3 style="color: #45e99b; margin-top: 0;">🛒 অর্ডার সম্পন্ন করুন</h3>
+  <p style="font-size: 13px; color: #b9d7c7;">নিচের বিকাশ/নগদ পার্সোনাল নম্বরে <b>Send Money</b> করে ফর্মটি পূরণ করুন:</p>
+  <p style="background: #10251c; padding: 10px; border-radius: 5px; color: #38e68c; font-weight: bold; text-align: center;">
+    bKash / Nagad: 01XXXXXXXXX
+  </p>
+
+  <input type="number" id="playerUid" placeholder="আপনার Player UID লিখুন" style="width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 6px; border: 1px solid #38e68c; background: #10251c; color: white; box-sizing: border-box;" required>
+
+  <select id="packageSelect" style="width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 6px; border: 1px solid #38e68c; background: #10251c; color: white; box-sizing: border-box;">
+    <option value="25 Diamonds - 25 Tk">25 Diamonds - ২৫ টাকা</option>
+    <option value="50 Diamonds - 45 Tk">50 Diamonds - ৪৫ টাকা</option>
+    <option value="115 Diamonds - 85 Tk">115 Diamonds - ৮৫ টাকা</option>
+    <option value="240 Diamonds - 170 Tk">240 Diamonds - ১৭০ টাকা</option>
+    <option value="Weekly Membership - 160 Tk">Weekly Membership - ১৬০ টাকা</option>
+    <option value="Monthly Membership - 780 Tk">Monthly Membership - ৭৮০ টাকা</option>
+  </select>
+
+  <input type="text" id="paymentNumber" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন" style="width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 6px; border: 1px solid #38e68c; background: #10251c; color: white; box-sizing: border-box;" required>
+
+  <input type="text" id="trxId" placeholder="Transaction ID (TrxID) লিখুন" style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 6px; border: 1px solid #38e68c; background: #10251c; color: white; box-sizing: border-box;" required>
+
+  <button onclick="sendOrderToWhatsApp()" style="width: 100%; padding: 14px; background: #38e68c; color: #10251c; font-weight: bold; font-size: 16px; border: none; border-radius: 6px; cursor: pointer;">
+    অর্ডার কনফার্ম করুন (WhatsApp)
+  </button>
+</div>
+
+<script>
+function sendOrderToWhatsApp() {
+  var uid = document.getElementById("playerUid").value;
+  var pkg = document.getElementById("packageSelect").value;
+  var sender = document.getElementById("paymentNumber").value;
+  var trx = document.getElementById("trxId").value;
+
+  if (uid === "" || sender === "" || trx === "") {
+    alert("দয়া করে সবগুলো তথ্য সঠিকভাবে পূরণ করুন!");
+    return;
+  }
+
+  // নিচে 8801XXXXXXXXX এর জায়গায় আপনার হোয়াটসঅ্যাপ নম্বর দিন
+  var myWhatsAppNumber = "8801XXXXXXXXX"; 
+
+  var message = "নতুন ডায়মন্ড অর্ডার!%0A"
+              + "----------------------%0A"
+              + "Player UID: " + uid + "%0A"
+              + "প্যাকেজ: " + pkg + "%0A"
+              + "সেন্ডার নম্বর: " + sender + "%0A"
+              + "TrxID: " + trx;
+
+  var url = "https://wa.me" + myWhatsAppNumber + "?text=" + message;
+  window.open(url, "_blank");
+}
+</script>
+<!-- অর্ডার ফর্ম সেকশন শেষ -->
 
 <!DOCTYPE html>
 <html lang="bn">
