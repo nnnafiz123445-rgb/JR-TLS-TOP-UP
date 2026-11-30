@@ -23,10 +23,10 @@
     .container { padding: 20px; max-width: 650px; margin: auto; }
     h2.section { color: #42e99b; text-align: center; margin: 30px 0 15px; font-size: 20px; }
     .packages { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .package { background: #142c20; border: 1px solid #28744f; padding: 14px; border-radius: 10px; text-align: center; transition: 0.2s; }
+    .package { background: #142c20; border: 1px solid #28744f; padding: 16px 14px; border-radius: 10px; text-align: center; transition: 0.2s; display: flex; flex-direction: column; justify-content: center; align-items: center; }
     .package:hover { border-color: #38e68c; background: #183627; }
-    .package h3 { color: #55efa4; margin: 0 0 6px; font-size: 15px; }
-    .package p { font-size: 13px; color: #b9d7c7; margin: 0; font-weight: bold; }
+    .package h3 { color: #55efa4; margin: 0; font-size: 15px; }
+    .package p { font-size: 13px; color: #b9d7c7; margin: 6px 0 0; font-weight: bold; }
     
     /* অর্ডার ফর্ম স্টাইল */
     .uid-box { margin-top: 10px; padding: 18px; background: #142c20; border: 1px solid #28744f; border-radius: 12px; }
@@ -37,15 +37,15 @@
     .copy-btn:hover { background: #38e68c; }
     .uid-box input, .uid-box select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #28744f; background: #0b1913; color: #ffffff; margin-bottom: 12px; font-size: 14px; outline: none; }
     .uid-box input:focus, .uid-box select:focus { border-color: #38e68c; }
-    .order-btn { width: 100%; padding: 14px; background: #20c878; color: #062115; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; }
-    .order-btn:hover { background: #38e68c; }
+    .order-btn { width: 100%; padding: 14px; background: #229ED9; color: #ffffff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+    .order-btn:hover { background: #1b88bd; }
 
     /* নোটিশ ও সাপোর্ট স্টাইল */
     .notice { margin-top: 25px; padding: 18px; background: #142c20; border: 1px solid #28744f; border-radius: 12px; text-align: center; }
     .notice h3 { color: #45e99b; margin-top: 0; }
     .notice p { color: #c5dfd1; font-size: 13px; line-height: 1.5; }
-    .support-btn { display: inline-block; margin-top: 10px; padding: 10px 20px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 14px; }
-    .support-btn:hover { background: #1ebe5d; }
+    .support-btn { display: inline-block; margin-top: 10px; padding: 10px 20px; background: #229ED9; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 14px; }
+    .support-btn:hover { background: #1b88bd; }
     
     footer { margin-top: 35px; background: #10251c; text-align: center; padding: 18px; font-size: 12px; color: #8ab39e; border-top: 1px solid #1e3f31; }
   </style>
@@ -86,53 +86,53 @@
 
       <select id="packageSelect">
         <option value="">-- প্যাকেজ সিলেক্ট করুন --</option>
-        <option value="25 Diamonds - 25 TK">25 Diamonds - 25 TK</option>
-        <option value="50 Diamonds - 45 TK">50 Diamonds - 45 TK</option>
-        <option value="115 Diamonds - 85 TK">115 Diamonds - 85 TK</option>
-        <option value="240 Diamonds - 170 TK">240 Diamonds - 170 TK</option>
-        <option value="610 Diamonds - 420 TK">610 Diamonds - 420 TK</option>
-        <option value="1240 Diamonds - 830 TK">1240 Diamonds - 830 TK</option>
-        <option value="Weekly Lite - 40 TK">Weekly Lite - 40 TK</option>
-        <option value="Weekly Membership - 160 TK">Weekly Membership - 160 TK</option>
-        <option value="Monthly Membership - 780 TK">Monthly Membership - 780 TK</option>
-        <option value="Level Up Pass - 160 TK">Level Up Pass - 160 TK</option>
-        <option value="Evo Access (7 Days) - 110 TK">Evo Access (7 Days) - 110 TK</option>
-        <option value="Evo Access (30 Days) - 320 TK">Evo Access (30 Days) - 320 TK</option>
+        <option value="25 Diamonds">25 Diamonds</option>
+        <option value="50 Diamonds">50 Diamonds</option>
+        <option value="115 Diamonds">115 Diamonds</option>
+        <option value="240 Diamonds">240 Diamonds</option>
+        <option value="610 Diamonds">610 Diamonds</option>
+        <option value="1240 Diamonds">1240 Diamonds</option>
+        <option value="Weekly Lite">Weekly Lite</option>
+        <option value="Weekly Membership">Weekly Membership</option>
+        <option value="Monthly Membership">Monthly Membership</option>
+        <option value="Level Up Pass">Level Up Pass</option>
+        <option value="Evo Access (7 Days)">Evo Access (7 Days)</option>
+        <option value="Evo Access (30 Days)">Evo Access (30 Days)</option>
       </select>
 
       <input type="text" id="paymentNumber" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন">
       <input type="text" id="trxId" placeholder="Transaction ID (TrxID) দিন">
 
-      <button class="order-btn" onclick="sendOrderToWhatsApp()">
-        অর্ডার কনফার্ম করুন (WhatsApp)
+      <button class="order-btn" onclick="sendOrderToTelegram()">
+        অর্ডার কনফার্ম করুন (Telegram)
       </button>
     </div>
     <!-- অর্ডার ফর্ম সেকশন শেষ -->
 
     <h2 class="section">💎 UID Diamond Packages</h2>
     <div class="packages">
-      <div class="package"><h3>25 Diamonds</h3><p>25 TK</p></div>
-      <div class="package"><h3>50 Diamonds</h3><p>45 TK</p></div>
-      <div class="package"><h3>115 Diamonds</h3><p>85 TK</p></div>
-      <div class="package"><h3>240 Diamonds</h3><p>170 TK</p></div>
-      <div class="package"><h3>610 Diamonds</h3><p>420 TK</p></div>
-      <div class="package"><h3>1240 Diamonds</h3><p>830 TK</p></div>
+      <div class="package"><h3>25 Diamonds</h3></div>
+      <div class="package"><h3>50 Diamonds</h3></div>
+      <div class="package"><h3>115 Diamonds</h3></div>
+      <div class="package"><h3>240 Diamonds</h3></div>
+      <div class="package"><h3>610 Diamonds</h3></div>
+      <div class="package"><h3>1240 Diamonds</h3></div>
     </div>
 
     <h2 class="section">👑 Membership & Pass</h2>
     <div class="packages">
-      <div class="package"><h3>Weekly Lite</h3><p>40 TK</p></div>
-      <div class="package"><h3>Weekly Membership</h3><p>160 TK</p></div>
-      <div class="package"><h3>Monthly Membership</h3><p>780 TK</p></div>
-      <div class="package"><h3>Level Up Pass</h3><p>160 TK</p></div>
-      <div class="package"><h3>Evo Access (7 Days)</h3><p>110 TK</p></div>
-      <div class="package"><h3>Evo Access (30 Days)</h3><p>320 TK</p></div>
+      <div class="package"><h3>Weekly Lite</h3></div>
+      <div class="package"><h3>Weekly Membership</h3></div>
+      <div class="package"><h3>Monthly Membership</h3></div>
+      <div class="package"><h3>Level Up Pass</h3></div>
+      <div class="package"><h3>Evo Access (7 Days)</h3></div>
+      <div class="package"><h3>Evo Access (30 Days)</h3></div>
     </div>
 
     <div class="notice">
       <h3>Customer Support & Payment</h3>
       <p>bKash ও Nagad পেমেন্ট সিস্টেম এবং যেকোনো সমস্যার জন্য সরাসরি আমাদের কাস্টমার সাপোর্টে যোগাযোগ করুন। ডেলিভারি সময়: ৫-১৫ মিনিট।</p>
-      <a href="https://wa.me" target="_blank" class="support-btn">💬 WhatsApp সাপোর্ট</a>
+      <a href="https://t.me" target="_blank" class="support-btn">✈️ Telegram সাপোর্ট</a>
     </div>
 
   </div>
@@ -143,8 +143,8 @@
   </footer>
 
   <script>
-    // নিচে 8801XXXXXXXXX এর জায়গায় আপনার হোয়াটসঅ্যাপ নম্বর দিন (88 সহ)
-    var myWhatsAppNumber = "8801XXXXXXXXX";
+    // নিচে "YourUsername" এর জায়গায় '@' ছাড়া আপনার টেলিগ্রাম ইউজারনেম দিন
+    var myTelegramUsername = "YourUsername";
 
     function copyNumber() {
       var num = document.getElementById("payNum").innerText;
@@ -152,7 +152,7 @@
       alert("নম্বর কপি হয়েছে: " + num);
     }
 
-    function sendOrderToWhatsApp() {
+    function sendOrderToTelegram() {
       var uid = document.getElementById("playerUid").value.trim();
       var pkg = document.getElementById("packageSelect").value;
       var sender = document.getElementById("paymentNumber").value.trim();
@@ -170,11 +170,12 @@
                   + "সেন্ডার নম্বর: " + sender + "%0A"
                   + "TrxID: " + trx;
 
-      var url = "https://wa.me" + myWhatsAppNumber + "?text=" + message;
+      var url = "https://t.me" + myTelegramUsername + "?text=" + message;
       window.open(url, "_blank");
     }
   </script>
 
 </body>
 </html>
+
 
