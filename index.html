@@ -1,152 +1,180 @@
-<!-- অর্ডার ফর্ম সেকশন শুরু -->
-<div class="uid-box" style="margin-top: 25px; background: #142c20; padding: 20px; border-radius: 10px; border: 1px solid #38e68c;">
-  <h3 style="color: #45e99b; margin-top: 0;">🛒 অর্ডার সম্পন্ন করুন</h3>
-  <p style="font-size: 13px; color: #b9d7c7;">নিচের বিকাশ/নগদ পার্সোনাল নম্বরে <b>Send Money</b> করে ফর্মটি পূরণ করুন:</p>
-  <p style="background: #10251c; padding: 10px; border-radius: 5px; color: #38e68c; font-weight: bold; text-align: center;">
-    bKash / Nagad: 01XXXXXXXXX
-  </p>
-
-  <input type="number" id="playerUid" placeholder="আপনার Player UID লিখুন" style="width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 6px; border: 1px solid #38e68c; background: #10251c; color: white; box-sizing: border-box;" required>
-
-  <select id="packageSelect" style="width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 6px; border: 1px solid #38e68c; background: #10251c; color: white; box-sizing: border-box;">
-    <option value="25 Diamonds - 25 Tk">25 Diamonds - ২৫ টাকা</option>
-    <option value="50 Diamonds - 45 Tk">50 Diamonds - ৪৫ টাকা</option>
-    <option value="115 Diamonds - 85 Tk">115 Diamonds - ৮৫ টাকা</option>
-    <option value="240 Diamonds - 170 Tk">240 Diamonds - ১৭০ টাকা</option>
-    <option value="Weekly Membership - 160 Tk">Weekly Membership - ১৬০ টাকা</option>
-    <option value="Monthly Membership - 780 Tk">Monthly Membership - ৭৮০ টাকা</option>
-  </select>
-
-  <input type="text" id="paymentNumber" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন" style="width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 6px; border: 1px solid #38e68c; background: #10251c; color: white; box-sizing: border-box;" required>
-
-  <input type="text" id="trxId" placeholder="Transaction ID (TrxID) লিখুন" style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 6px; border: 1px solid #38e68c; background: #10251c; color: white; box-sizing: border-box;" required>
-
-  <button onclick="sendOrderToWhatsApp()" style="width: 100%; padding: 14px; background: #38e68c; color: #10251c; font-weight: bold; font-size: 16px; border: none; border-radius: 6px; cursor: pointer;">
-    অর্ডার কনফার্ম করুন (WhatsApp)
-  </button>
-</div>
-
-<script>
-function sendOrderToWhatsApp() {
-  var uid = document.getElementById("playerUid").value;
-  var pkg = document.getElementById("packageSelect").value;
-  var sender = document.getElementById("paymentNumber").value;
-  var trx = document.getElementById("trxId").value;
-
-  if (uid === "" || sender === "" || trx === "") {
-    alert("দয়া করে সবগুলো তথ্য সঠিকভাবে পূরণ করুন!");
-    return;
-  }
-
-  // নিচে 8801XXXXXXXXX এর জায়গায় আপনার হোয়াটসঅ্যাপ নম্বর দিন
-  var myWhatsAppNumber = "8801XXXXXXXXX"; 
-
-  var message = "নতুন ডায়মন্ড অর্ডার!%0A"
-              + "----------------------%0A"
-              + "Player UID: " + uid + "%0A"
-              + "প্যাকেজ: " + pkg + "%0A"
-              + "সেন্ডার নম্বর: " + sender + "%0A"
-              + "TrxID: " + trx;
-
-  var url = "https://wa.me" + myWhatsAppNumber + "?text=" + message;
-  window.open(url, "_blank");
-}
-</script>
-<!-- অর্ডার ফর্ম সেকশন শেষ -->
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JR TLS TOP UP - Free Fire Diamond Store</title>
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
-<meta name="theme-color" content="#10251c">
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#07120f;color:white}
-header{background:#10251c;padding:15px 20px;display:flex;align-items:center;justify-content:center;gap:12px;border-bottom:2px solid #20c878;position:sticky;top:0;z-index:100}
-header img{width:42px;height:42px;border-radius:10px;object-fit:cover;border:1px solid #38e68c}
-header h1{color:#38e68c;margin:0;font-size:22px}
-header p{color:#b9d7c7;font-size:11px;margin:2px 0 0}
-.banner-box{max-width:650px;margin:15px auto 0;padding:0 15px}
-.banner-box img{width:100%;border-radius:12px;border:1px solid #28734d;display:block}
-.hero{text-align:center;padding:25px 15px;background:linear-gradient(145deg,#123c29,#07120f);margin-top:15px}
-.hero h2{font-size:24px;color:#45e99b;margin:0 0 8px}
-.hero p{color:#c5dfd1;margin:4px 0;font-size:14px}
-.badge{display:inline-block;background:#20c878;color:#07120f;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:8px}
-.container{padding:20px;max-width:650px;margin:auto}
-h2.section{color:#42e99b;text-align:center;margin:25px 0 15px;font-size:20px;border-bottom:1px solid #1e4d36;padding-bottom:8px}
-.packages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.package{background:#142c20;border:1px solid #28734d;padding:18px 8px;border-radius:12px;text-align:center;transition:0.2s}
-.package:hover{border-color:#38e68c;background:#1b3d2c}
-.package h3{color:#55efa4;margin:0 0 6px;font-size:16px}
-.package p{font-size:13px;color:#b9d7c7;margin:0}
-.uid-box{margin-top:25px;padding:18px;background:#142c20;border:1px solid #28734d;border-radius:12px}
-.uid-box h3{color:#45e99b;margin:0 0 10px;font-size:17px}
-.uid-box input{width:100%;padding:12px;border-radius:8px;border:1px solid #28734d;background:#07120f;color:white;font-size:14px}
-.notice{margin-top:20px;padding:18px;background:#142c20;border-radius:12px;text-align:center;color:#c6d8cd;font-size:13px}
-.notice h3{color:#45e99b;margin-top:0}
-footer{margin-top:35px;background:#10251c;text-align:center;padding:22px;color:#a9c5b5;font-size:13px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JR TLS TOP UP - Free Fire Diamond Store</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <meta name="theme-color" content="#10251c">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #0b1913; color: #ffffff; }
+    header { background: #10251c; padding: 15px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #1e3f31; }
+    header img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; }
+    header h1 { color: #38e68c; margin: 0; font-size: 22px; }
+    header p { color: #b9d7c7; font-size: 11px; margin: 2px 0 0; }
+    .banner-box { max-width: 650px; margin: 15px auto 0; padding: 0 20px; }
+    .banner-box img { width: 100%; border-radius: 12px; border: 1px solid #1e3f31; display: block; }
+    .hero { text-align: center; padding: 25px 15px; background: linear-gradient(180deg, #10251c 0%, #0b1913 100%); margin-top: 15px; }
+    .hero h2 { font-size: 24px; color: #45e99b; margin: 0 0 8px; }
+    .hero p { color: #c5dfd1; margin: 4px 0; font-size: 14px; }
+    .badge { display: inline-block; background: #20c878; color: #062115; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-top: 10px; }
+    .container { padding: 20px; max-width: 650px; margin: auto; }
+    h2.section { color: #42e99b; text-align: center; margin: 30px 0 15px; font-size: 20px; }
+    .packages { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .package { background: #142c20; border: 1px solid #28744f; padding: 14px; border-radius: 10px; text-align: center; transition: 0.2s; }
+    .package:hover { border-color: #38e68c; background: #183627; }
+    .package h3 { color: #55efa4; margin: 0 0 6px; font-size: 15px; }
+    .package p { font-size: 13px; color: #b9d7c7; margin: 0; font-weight: bold; }
+    
+    /* অর্ডার ফর্ম স্টাইল */
+    .uid-box { margin-top: 10px; padding: 18px; background: #142c20; border: 1px solid #28744f; border-radius: 12px; }
+    .uid-box h3 { color: #45e99b; margin: 0 0 10px; font-size: 18px; }
+    .payment-info { background: #10251c; padding: 12px; border-radius: 8px; border: 1px dashed #38e68c; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .payment-info span { font-size: 14px; color: #ffffff; font-weight: bold; }
+    .copy-btn { background: #20c878; color: #062115; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .copy-btn:hover { background: #38e68c; }
+    .uid-box input, .uid-box select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #28744f; background: #0b1913; color: #ffffff; margin-bottom: 12px; font-size: 14px; outline: none; }
+    .uid-box input:focus, .uid-box select:focus { border-color: #38e68c; }
+    .order-btn { width: 100%; padding: 14px; background: #20c878; color: #062115; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+    .order-btn:hover { background: #38e68c; }
+
+    /* নোটিশ ও সাপোর্ট স্টাইল */
+    .notice { margin-top: 25px; padding: 18px; background: #142c20; border: 1px solid #28744f; border-radius: 12px; text-align: center; }
+    .notice h3 { color: #45e99b; margin-top: 0; }
+    .notice p { color: #c5dfd1; font-size: 13px; line-height: 1.5; }
+    .support-btn { display: inline-block; margin-top: 10px; padding: 10px 20px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 14px; }
+    .support-btn:hover { background: #1ebe5d; }
+    
+    footer { margin-top: 35px; background: #10251c; text-align: center; padding: 18px; font-size: 12px; color: #8ab39e; border-top: 1px solid #1e3f31; }
+  </style>
 </head>
 <body>
 
-<header>
-  <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
-  <div>
-    <h1>JR TLS TOP UP</h1>
-    <p>FREE FIRE DIAMOND STORE</p>
-  </div>
-</header>
+  <header>
+    <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+    <div>
+      <h1>JR TLS TOP UP</h1>
+      <p>FREE FIRE DIAMOND STORE</p>
+    </div>
+  </header>
 
-<div class="banner-box">
-  <img src="banner.jpg" alt="Offer Banner" onerror="this.style.display='none'">
-</div>
-
-<section class="hero">
-  <h2>WELCOME GAMERS!</h2>
-  <p>Fast • Easy • Secure UID Top-Up</p>
-  <span class="badge">🚀 গ্র্যান্ড ওপেনিং শীঘ্রই আসছে</span>
-</section>
-
-<div class="container">
-  <div class="uid-box">
-    <h3>🎮 Player UID (Demo)</h3>
-    <input type="number" placeholder="টপ-আপ চালু হলে এখানে UID বসাতে পারবেন" disabled>
+  <div class="banner-box">
+    <img src="banner.jpg" alt="Offer Banner" onerror="this.style.display='none'">
   </div>
 
-  <h2 class="section">💎 UID Diamond Packages</h2>
-  <div class="packages">
-    <div class="package"><h3>25 Diamonds</h3><p>দাম শীঘ্রই আসছে</p></div>
-    <div class="package"><h3>50 Diamonds</h3><p>দাম শীঘ্রই আসছে</p></div>
-    <div class="package"><h3>115 Diamonds</h3><p>দাম শীঘ্রই আসছে</p></div>
-    <div class="package"><h3>240 Diamonds</h3><p>দাম শীঘ্রই আসছে</p></div>
-    <div class="package"><h3>610 Diamonds</h3><p>দাম শীঘ্রই আসছে</p></div>
-    <div class="package"><h3>1240 Diamonds</h3><p>দাম শীঘ্রই আসছে</p></div>
+  <section class="hero">
+    <h2>WELCOME GAMERS!</h2>
+    <p>Fast • Easy • Secure UID Top-Up</p>
+    <span class="badge">🚀 টপ-আপ সার্ভিস এখন চালু আছে</span>
+  </section>
+
+  <div class="container">
+    
+    <!-- অর্ডার ফর্ম সেকশন শুরু -->
+    <div class="uid-box">
+      <h3>🎮 অর্ডার ফর্ম (Order Now)</h3>
+      <p style="font-size: 13px; color: #b9d7c7; margin: 0 0 10px;">নিচের নম্বরে Send Money করে তথ্যগুলো পূরণ করুন:</p>
+      
+      <div class="payment-info">
+        <span>bKash / Nagad: <strong id="payNum">01XXXXXXXXX</strong></span>
+        <button class="copy-btn" onclick="copyNumber()">কপি করুন</button>
+      </div>
+
+      <input type="number" id="playerUid" placeholder="আপনার Player UID দিন (যেমন: 123456789)">
+
+      <select id="packageSelect">
+        <option value="">-- প্যাকেজ সিলেক্ট করুন --</option>
+        <option value="25 Diamonds - 25 TK">25 Diamonds - 25 TK</option>
+        <option value="50 Diamonds - 45 TK">50 Diamonds - 45 TK</option>
+        <option value="115 Diamonds - 85 TK">115 Diamonds - 85 TK</option>
+        <option value="240 Diamonds - 170 TK">240 Diamonds - 170 TK</option>
+        <option value="610 Diamonds - 420 TK">610 Diamonds - 420 TK</option>
+        <option value="1240 Diamonds - 830 TK">1240 Diamonds - 830 TK</option>
+        <option value="Weekly Lite - 40 TK">Weekly Lite - 40 TK</option>
+        <option value="Weekly Membership - 160 TK">Weekly Membership - 160 TK</option>
+        <option value="Monthly Membership - 780 TK">Monthly Membership - 780 TK</option>
+        <option value="Level Up Pass - 160 TK">Level Up Pass - 160 TK</option>
+        <option value="Evo Access (7 Days) - 110 TK">Evo Access (7 Days) - 110 TK</option>
+        <option value="Evo Access (30 Days) - 320 TK">Evo Access (30 Days) - 320 TK</option>
+      </select>
+
+      <input type="text" id="paymentNumber" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন">
+      <input type="text" id="trxId" placeholder="Transaction ID (TrxID) দিন">
+
+      <button class="order-btn" onclick="sendOrderToWhatsApp()">
+        অর্ডার কনফার্ম করুন (WhatsApp)
+      </button>
+    </div>
+    <!-- অর্ডার ফর্ম সেকশন শেষ -->
+
+    <h2 class="section">💎 UID Diamond Packages</h2>
+    <div class="packages">
+      <div class="package"><h3>25 Diamonds</h3><p>25 TK</p></div>
+      <div class="package"><h3>50 Diamonds</h3><p>45 TK</p></div>
+      <div class="package"><h3>115 Diamonds</h3><p>85 TK</p></div>
+      <div class="package"><h3>240 Diamonds</h3><p>170 TK</p></div>
+      <div class="package"><h3>610 Diamonds</h3><p>420 TK</p></div>
+      <div class="package"><h3>1240 Diamonds</h3><p>830 TK</p></div>
+    </div>
+
+    <h2 class="section">👑 Membership & Pass</h2>
+    <div class="packages">
+      <div class="package"><h3>Weekly Lite</h3><p>40 TK</p></div>
+      <div class="package"><h3>Weekly Membership</h3><p>160 TK</p></div>
+      <div class="package"><h3>Monthly Membership</h3><p>780 TK</p></div>
+      <div class="package"><h3>Level Up Pass</h3><p>160 TK</p></div>
+      <div class="package"><h3>Evo Access (7 Days)</h3><p>110 TK</p></div>
+      <div class="package"><h3>Evo Access (30 Days)</h3><p>320 TK</p></div>
+    </div>
+
+    <div class="notice">
+      <h3>Customer Support & Payment</h3>
+      <p>bKash ও Nagad পেমেন্ট সিস্টেম এবং যেকোনো সমস্যার জন্য সরাসরি আমাদের কাস্টমার সাপোর্টে যোগাযোগ করুন। ডেলিভারি সময়: ৫-১৫ মিনিট।</p>
+      <a href="https://wa.me" target="_blank" class="support-btn">💬 WhatsApp সাপোর্ট</a>
+    </div>
+
   </div>
 
-  <h2 class="section">👑 Membership & Pass</h2>
-  <div class="packages">
-    <div class="package"><h3>Weekly Lite</h3><p>দাম শীঘ্রই আসছে</p></div>
-    <div class="package"><h3>Weekly Membership</h3><p>দাম শীঘ্রই আসছে</p></div>
-    <div class="package"><h3>Monthly Membership</h3><p>দাম শীঘ্রই আসছে</p></div>
-    <div class="package"><h3>Level Up Pass</h3><p>দাম শীঘ্রই আসছে</p></div>
-    <div class="package"><h3>Evo Access (7 Days)</h3><p>দাম শীঘ্রই আসছে</p></div>
-    <div class="package"><h3>Evo Access (30 Days)</h3><p>দাম শীঘ্রই আসছে</p></div>
-  </div>
+  <footer>
+    <p>© 2026 JR TLS TOP UP</p>
+    <p>Independent fan-made top-up website • Not affiliated with Garena</p>
+  </footer>
 
-  <div class="notice">
-    <h3>Customer Support & Payment</h3>
-    <p>bKash ও Nagad পেমেন্ট সিস্টেম এবং কাস্টমার সাপোর্ট খুব শীঘ্রই চালু হবে।</p>
-  </div>
-</div>
+  <script>
+    // নিচে 8801XXXXXXXXX এর জায়গায় আপনার হোয়াটসঅ্যাপ নম্বর দিন (88 সহ)
+    var myWhatsAppNumber = "8801XXXXXXXXX";
 
-<footer>
-  <p>© 2026 JR TLS TOP UP</p>
-  <p>Independent fan-made top-up website • Not affiliated with Garena</p>
-</footer>
+    function copyNumber() {
+      var num = document.getElementById("payNum").innerText;
+      navigator.clipboard.writeText(num);
+      alert("নম্বর কপি হয়েছে: " + num);
+    }
+
+    function sendOrderToWhatsApp() {
+      var uid = document.getElementById("playerUid").value.trim();
+      var pkg = document.getElementById("packageSelect").value;
+      var sender = document.getElementById("paymentNumber").value.trim();
+      var trx = document.getElementById("trxId").value.trim();
+
+      if (uid === "" || pkg === "" || sender === "" || trx === "") {
+        alert("দয়া করে সবগুলো তথ্য সঠিকভাবে পূরণ করুন!");
+        return;
+      }
+
+      var message = "নতুন ডায়মন্ড অর্ডার!%0A"
+                  + "-------------------%0A"
+                  + "Player UID: " + uid + "%0A"
+                  + "প্যাকেজ: " + pkg + "%0A"
+                  + "সেন্ডার নম্বর: " + sender + "%0A"
+                  + "TrxID: " + trx;
+
+      var url = "https://wa.me" + myWhatsAppNumber + "?text=" + message;
+      window.open(url, "_blank");
+    }
+  </script>
 
 </body>
 </html>
+
