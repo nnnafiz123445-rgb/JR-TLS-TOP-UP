@@ -1,578 +1,208 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JR TLS TOP UP</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #0b2217;
-            color: #ffffff;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .container {
-            width: 100%;
-            max-width: 450px;
-        }
-        .card {
-            background-color: #112d20;
-            border: 1px solid #1e4d37;
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        }
-        h2 {
-            color: #2ecc71;
-            font-size: 20px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .sub-text {
-            color: #b0c4b8;
-            font-size: 13px;
-            margin-bottom: 15px;
-            line-height: 1.5;
-            text-align: center;
-        }
-        .payment-box {
-            border: 1px dashed #2ecc71;
-            background-color: #0d261a;
-            border-radius: 10px;
-            padding: 12px 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        .payment-number {
-            font-weight: bold;
-            font-size: 15px;
-            line-height: 1.4;
-        }
-        .copy-btn {
-            background-color: #1db954;
-            color: #05140c;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 13px;
-        }
-        .copy-btn:active {
-            transform: scale(0.96);
-        }
-        .form-group {
-            margin-bottom: 12px;
-        }
-        input, select {
-            width: 100%;
-            padding: 13px 15px;
-            background-color: #0b2217;
-            border: 1px solid #265941;
-            border-radius: 8px;
-            color: #ffffff;
-            font-size: 14px;
-            outline: none;
-        }
-        input::placeholder {
-            color: #7d9688;
-        }
-        input:focus, select:focus {
-            border-color: #2ecc71;
-        }
-        .submit-btn {
-            width: 100%;
-            background-color: #25d366;
-            color: #041c0d;
-            border: none;
-            padding: 14px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 5px;
-            transition: background 0.2s;
-        }
-        .submit-btn:hover {
-            background-color: #20bd5a;
-        }
-        .section-title {
-            text-align: center;
-            color: #2ecc71;
-            font-size: 19px;
-            font-weight: bold;
-            margin: 15px 0;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-        .pkg-box {
-            background-color: #112d20;
-            border: 1px solid #1e4d37;
-            border-radius: 10px;
-            padding: 18px 10px;
-            text-align: center;
-            color: #2ecc71;
-            font-weight: bold;
-            font-size: 15px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .pkg-box:hover, .pkg-box.active {
-            border-color: #2ecc71;
-            background-color: #173d2b;
-        }
-        .support-btn {
-            display: block;
-            width: 100%;
-            text-align: center;
-            padding: 13px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 15px;
-            margin-bottom: 10px;
-        }
-        .wa-btn {
-            background-color: #25d366;
-            color: #041c0d;
-        }
-        .tg-btn {
-            background-color: #0088cc;
-            color: #ffffff;
-            margin-bottom: 0;
-        }
-        .footer {
-            text-align: center;
-            color: #7d9688;
-            font-size: 12px;
-            margin-top: 10px;
-            margin-bottom: 20px;
-            line-height: 1.6;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JR TLS TOP UP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif;padding:15px}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:25px}
+header h1{color:#35d0a0;font-size:30px}
+.card{background:#172438;border:1px solid #34445b;border-radius:14px;padding:18px;margin:15px 0}
+h2{color:#35d0a0;font-size:21px}
+input,select{width:100%;padding:13px;margin:8px 0 15px;background:#0b1525;color:white;border:1px solid #506078;border-radius:8px}
+button,.btn{display:inline-block;background:#35d0a0;color:#071c16;padding:12px 17px;border:0;border-radius:8px;font-weight:bold;text-decoration:none;cursor:pointer}
+.secondary{background:#263d58;color:white}
+.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.pack{background:#0c192b;padding:15px;text-align:center;border-radius:10px;border:1px solid #34445b}
+.pack b{display:block;font-size:18px}
+small{color:#bdc9d9}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{flex:1;text-align:center;min-width:130px}
+.note{background:#352f1b;padding:12px;border-radius:8px;color:#ffe6a0}
+footer{text-align:center;color:#aaa;padding:20px}
+li{margin:8px 0;color:#c6d2e2}
+</style>
 </head>
 <body>
-
 <div class="container">
-    <!-- অর্ডার ফর্ম -->
-    <div class="card">
-        <h2>🎮 অর্ডার ফর্ম (Order Now)</h2>
-        <p class="sub-text">টপআপ করতে নিচের বিকাশ নম্বরে টাকা পাঠিয়ে ফর্মটি সঠিকভাবে পূরণ করুন অথবা সাপোর্টে যোগাযোগ করুন:</p>
 
-        <div class="payment-box">
-            <div class="payment-number">
-                bKash (Personal):<br>
-                <span id="payNum">01302788214</span>
-            </div>
-            <button type="button" class="copy-btn" onclick="copyNumber()">কপি<br>করুন</button>
-        </div>
+<header>
+<h1>JR TLS TOP UP</h1>
+<p>Free Fire Diamond & Membership Top Up</p>
+<p>Fast and Easy Service</p>
+</header>
 
-        <form id="orderForm" onsubmit="sendOrder(event)">
-            <div class="form-group">
-                <input type="number" id="uid" placeholder="আপনার গেম UID দিন (বাধ্যতামূলক)" required>
-            </div>
+<div class="card">
+<h2>🎮 অর্ডার করুন</h2>
 
-            <div class="form-group">
-                <select id="packageSelect" required>
-                    <option value="25 Diamonds">25 Diamonds</option>
-                    <option value="50 Diamonds" selected>50 Diamonds</option>
-                    <option value="115 Diamonds">115 Diamonds</option>
-                    <option value="240 Diamonds">240 Diamonds</option>
-                    <option value="610 Diamonds">610 Diamonds</option>
-                    <option value="1240 Diamonds">1240 Diamonds</option>
-                    <option value="Weekly Lite">Weekly Lite</option>
-                    <option value="Weekly Membership">Weekly Membership</option>
-                    <option value="Monthly Membership">Monthly Membership</option>
-                    <option value="Level Up Pass">Level Up Pass</option>
-                    <option value="Evo Access (7 Days)">Evo Access (7 Days)</option>
-                    <option value="Evo Access (30 Days)">Evo Access (30 Days)</option>
-                </select>
-            </div>
+<label>গেম UID</label>
+<input id="uid" placeholder="আপনার Game UID লিখুন">
 
-            <div class="form-group">
-                <input type="tel" id="senderNumber" placeholder="যে বিকাশ নম্বর থেকে টাকা পাঠিয়েছেন (বাধ্যতামূলক)" required>
-            </div>
+<label>প্যাকেজ নির্বাচন করুন</label>
+<select id="package">
+<option value="">প্যাকেজ নির্বাচন করুন</option>
+<option>25 Diamonds</option>
+<option>50 Diamonds</option>
+<option>115 Diamonds</option>
+<option>240 Diamonds</option>
+<option>610 Diamonds</option>
+<option>1240 Diamonds</option>
+<option>Weekly Lite</option>
+<option>Weekly Membership</option>
+<option>Monthly Membership</option>
+<option>Level Up Pass</option>
+<option>Evo Access 7 Days</option>
+<option>Evo Access 30 Days</option>
+</select>
 
-            <div class="form-group">
-                <input type="text" id="trxId" placeholder="Transaction ID (TrxID) দিন (বাধ্যতামূলক)" required>
-            </div>
+<label>যে বিকাশ নম্বর থেকে পেমেন্ট করেছেন</label>
+<input id="sender" placeholder="বিকাশ নম্বর">
 
-            <button type="submit" class="submit-btn">অর্ডার কনফার্ম করুন<br>(WhatsApp)</button>
-        </form>
-    </div>
+<label>Transaction ID (TrxID)</label>
+<input id="trx" placeholder="TrxID লিখুন">
 
-    <!-- ডায়মন্ড প্যাকেজ -->
-    <div class="section-title">💎 UID Diamond Packages</div>
-    <div class="grid">
-        <div class="pkg-box" onclick="selectPkg('25 Diamonds')">25 Diamonds</div>
-        <div class="pkg-box" onclick="selectPkg('50 Diamonds')">50 Diamonds</div>
-        <div class="pkg-box" onclick="selectPkg('115 Diamonds')">115 Diamonds</div>
-        <div class="pkg-box" onclick="selectPkg('240 Diamonds')">240 Diamonds</div>
-        <div class="pkg-box" onclick="selectPkg('610 Diamonds')">610 Diamonds</div>
-        <div class="pkg-box" onclick="selectPkg('1240 Diamonds')">1240 Diamonds</div>
-    </div>
+<p class="note">ডায়মন্ড প্যাকেজের দাম এখনো নির্ধারণ করা হয়নি। পেমেন্টের আগে WhatsApp-এ দাম জেনে নিন। PIN বা OTP কাউকে দেবেন না।</p>
 
-    <!-- মেম্বারশিপ ও পাস -->
-    <div class="section-title">👑 Membership & Pass</div>
-    <div class="grid">
-        <div class="pkg-box" onclick="selectPkg('Weekly Lite')">Weekly Lite</div>
-        <div class="pkg-box" onclick="selectPkg('Weekly Membership')">Weekly Membership</div>
-        <div class="pkg-box" onclick="selectPkg('Monthly Membership')">Monthly Membership</div>
-        <div class="pkg-box" onclick="selectPkg('Level Up Pass')">Level Up Pass</div>
-        <div class="pkg-box" onclick="selectPkg('Evo Access (7 Days)')">Evo Access (7 Days)</div>
-        <div class="pkg-box" onclick="selectPkg('Evo Access (30 Days)')">Evo Access (30 Days)</div>
-    </div>
+<button onclick="sendOrder()">WhatsApp-এ অর্ডার পাঠান</button>
+</div>
 
-    <!-- সাপোর্ট সেকশন -->
-    <div class="card">
-        <h2>Customer Support & Payment</h2>
-        <p class="sub-text">প্যাকেজের বর্তমান দাম জানতে এবং পেমেন্ট বা যেকোনো সমস্যার জন্য সরাসরি আমাদের WhatsApp অথবা Telegram সাপোর্টে যোগাযোগ করুন। ডেলিভারি সময়: ৫-১৫ মিনিট।</p>
-        
-        <a href="https://wa.me" target="_blank" class="support-btn wa-btn">💬 WhatsApp সাপোর্ট</a>
-        <a href="https://t.me" target="_blank" class="support-btn tg-btn">✈️ Telegram সাপোর্ট</a>
-    </div>
+<div class="card">
+<h2>💳 বিকাশ পেমেন্ট</h2>
+<h3 id="bkash">01302788214</h3>
+<button class="secondary" onclick="copyNumber()">বিকাশ নম্বর কপি</button>
+<p>পেমেন্ট করার আগে সাপোর্টে বর্তমান দাম নিশ্চিত করুন।</p>
+</div>
 
-    <!-- ফুটার -->
-    <div class="footer">
-        © 2026 JR TLS TOP UP<br>
-        Independent fan-made top-up website • Not affiliated with Garena
-    </div>
+<div class="card">
+<h2>💎 Diamond Packages</h2>
+<div class="packages">
+<div class="pack"><b>25 Diamonds</b><small>দাম নির্ধারিত হয়নি</small></div>
+<div class="pack"><b>50 Diamonds</b><small>দাম নির্ধারিত হয়নি</small></div>
+<div class="pack"><b>115 Diamonds</b><small>দাম নির্ধারিত হয়নি</small></div>
+<div class="pack"><b>240 Diamonds</b><small>দাম নির্ধারিত হয়নি</small></div>
+<div class="pack"><b>610 Diamonds</b><small>দাম নির্ধারিত হয়নি</small></div>
+<div class="pack"><b>1240 Diamonds</b><small>দাম নির্ধারিত হয়নি</small></div>
+</div>
+</div>
+
+<div class="card">
+<h2>👑 Membership & Pass</h2>
+<div class="packages">
+<div class="pack"><b>Weekly Lite</b><small>দাম জানতে যোগাযোগ করুন</small></div>
+<div class="pack"><b>Weekly</b><small>দাম জানতে যোগাযোগ করুন</small></div>
+<div class="pack"><b>Monthly</b><small>দাম জানতে যোগাযোগ করুন</small></div>
+<div class="pack"><b>Level Up Pass</b><small>দাম জানতে যোগাযোগ করুন</small></div>
+<div class="pack"><b>Evo Access 7 Days</b><small>দাম জানতে যোগাযোগ করুন</small></div>
+<div class="pack"><b>Evo Access 30 Days</b><small>দাম জানতে যোগাযোগ করুন</small></div>
+</div>
+</div>
+
+<div class="card">
+<h2>📞 Customer Support</h2>
+<div class="links">
+<a class="btn" href="https://wa.me/8801302788214" target="_blank">WhatsApp</a>
+<a class="btn secondary" href="tg://resolve?phone=8801302788214">Telegram</a>
+</div>
+<p>Support Number: 01302788214</p>
+</div>
+
+<div class="card">
+<h2>📦 Delivery Information</h2>
+<p>আনুমানিক ডেলিভারি সময়: ৫–১৫ মিনিট। পেমেন্ট যাচাই সাপেক্ষে।</p>
+</div>
+
+<div class="card">
+<h2>📋 Order Tracking</h2>
+<p>অর্ডারের অবস্থা জানতে WhatsApp সাপোর্টে যোগাযোগ করুন।</p>
+</div>
+
+<div class="card">
+<h2>📜 Order History</h2>
+<p>বর্তমানে অনলাইন Order History সংরক্ষণ চালু নেই।</p>
+</div>
+
+<div class="card">
+<h2>💰 Refund Policy</h2>
+<p>রিফান্ডের শর্ত অর্ডারের আগে সাপোর্ট থেকে জেনে নিন।</p>
+</div>
+
+<div class="card">
+<h2>🔐 Privacy Policy</h2>
+<p>অর্ডারের প্রয়োজনীয় তথ্য ছাড়া ব্যক্তিগত গোপন তথ্য দেবেন না।</p>
+</div>
+
+<div class="card">
+<h2>📖 Terms & Conditions</h2>
+<p>অর্ডার করার আগে প্যাকেজ ও পেমেন্টের তথ্য নিশ্চিত করুন।</p>
+</div>
+
+<div class="card">
+<h2>⚙️ Admin Panel</h2>
+<p>Admin Panel এখনো ব্যাকএন্ডের সঙ্গে সংযুক্ত করা হয়নি।</p>
+</div>
+
+<div class="card">
+<h2>🛡️ Security</h2>
+<p>PIN, OTP ও পাসওয়ার্ড কখনো শেয়ার করবেন না। নিরাপদ অর্ডার যাচাইয়ের জন্য সাপোর্টে যোগাযোগ করুন।</p>
+</div>
+
+<div class="card">
+<h2>⭐ আমাদের সুবিধা</h2>
+<ol>
+<li>Diamond Packages</li>
+<li>UID Input</li>
+<li>Payment Instructions</li>
+<li>bKash Number Copy</li>
+<li>Payment Number Input</li>
+<li>Transaction ID Input</li>
+<li>WhatsApp Order</li>
+<li>WhatsApp Support</li>
+<li>Telegram Support</li>
+<li>Membership & Pass</li>
+<li>Delivery Information</li>
+<li>Order Tracking Section</li>
+<li>Order History Section</li>
+<li>Admin & Security Sections</li>
+</ol>
+</div>
+
+<footer>
+© 2026 JR TLS TOP UP<br>
+Independent Top Up Service
+</footer>
+
 </div>
 
 <script>
-    const adminWhatsApp = "8801302788214"; 
+function copyNumber(){
+navigator.clipboard.writeText("01302788214")
+.then(()=>alert("বিকাশ নম্বর কপি হয়েছে"))
+.catch(()=>alert("01302788214"));
+}
 
-    function copyNumber() {
-        const num = document.getElementById("payNum").innerText;
-        navigator.clipboard.writeText(num);
-        alert("বিকাশ নম্বর কপি হয়েছে: " + num);
-    }
+function sendOrder(){
+let uid=document.getElementById("uid").value.trim();
+let pack=document.getElementById("package").value;
+let sender=document.getElementById("sender").value.trim();
+let trx=document.getElementById("trx").value.trim();
 
-    function selectPkg(pkgName) {
-        document.getElementById("packageSelect").value = pkgName;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+if(!uid||!pack||!sender||!trx){
+alert("সব তথ্য পূরণ করুন");
+return;
+}
 
-    function sendOrder(event) {
-        event.preventDefault();
+let msg=`JR TLS TOP UP ORDER
+UID: ${uid}
+Package: ${pack}
+Payment Number: ${sender}
+TrxID: ${trx}`;
 
-        const uid = document.getElementById("uid").value.trim();
-        const pkg = document.getElementById("packageSelect").value;
-        const sender = document.getElementById("senderNumber").value.trim();
-        const trx = document.getElementById("trxId").value.trim();
-
-        if (!uid || !sender || !trx) {
-            alert("দয়া করে সবগুলো বাধ্যতামূলক তথ্য সঠিকভাবে পূরণ করুন!");
-            return;
-        }
-
-        const message = `*নতুন টপআপ অর্ডার (JR TLS TOP UP)*%0A%0A` +
-                        `🎮 *UID:* ${uid}%0A` +
-                        `💎 *প্যাকেজ:* ${pkg}%0A` +
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JR TLS TOP UP</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #0b2217;
-            color: #ffffff;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .container {
-            width: 100%;
-            max-width: 450px;
-        }
-        .card {
-            background-color: #112d20;
-            border: 1px solid #1e4d37;
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        }
-        h2 {
-            color: #2ecc71;
-            font-size: 20px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .sub-text {
-            color: #b0c4b8;
-            font-size: 13px;
-            margin-bottom: 15px;
-            line-height: 1.5;
-            text-align: center;
-        }
-        .payment-box {
-            border: 1px dashed #2ecc71;
-            background-color: #0d261a;
-            border-radius: 10px;
-            padding: 12px 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        .payment-number {
-            font-weight: bold;
-            font-size: 15px;
-            line-height: 1.4;
-        }
-        .copy-btn {
-            background-color: #1db954;
-            color: #05140c;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 13px;
-        }
-        .copy-btn:active {
-            transform: scale(0.96);
-        }
-        .form-group {
-            margin-bottom: 12px;
-        }
-        input, select {
-            width: 100%;
-            padding: 13px 15px;
-            background-color: #0b2217;
-            border: 1px solid #265941;
-            border-radius: 8px;
-            color: #ffffff;
-            font-size: 14px;
-            outline: none;
-        }
-        input::placeholder {
-            color: #7d9688;
-        }
-        input:focus, select:focus {
-            border-color: #2ecc71;
-        }
-        .submit-btn {
-            width: 100%;
-            background-color: #25d366;
-            color: #041c0d;
-            border: none;
-            padding: 14px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 5px;
-            transition: background 0.2s;
-        }
-        .submit-btn:hover {
-            background-color: #20bd5a;
-        }
-        .section-title {
-            text-align: center;
-            color: #2ecc71;
-            font-size: 19px;
-            font-weight: bold;
-            margin: 15px 0;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-        .pkg-box {
-            background-color: #112d20;
-            border: 1px solid #1e4d37;
-            border-radius: 10px;
-            padding: 18px 10px;
-            text-align: center;
-            color: #2ecc71;
-            font-weight: bold;
-            font-size: 15px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .pkg-box:hover, .pkg-box.active {
-            border-color: #2ecc71;
-            background-color: #173d2b;
-        }
-        .support-btn {
-            display: block;
-            width: 100%;
-            text-align: center;
-            padding: 13px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 15px;
-            margin-bottom: 10px;
-        }
-        .wa-btn {
-            background-color: #25d366;
-            color: #041c0d;
-        }
-        .tg-btn {
-            background-color: #0088cc;
-            color: #ffffff;
-            margin-bottom: 0;
-        }
-        .footer {
-            text-align: center;
-            color: #7d9688;
-            font-size: 12px;
-            margin-top: 10px;
-            margin-bottom: 20px;
-            line-height: 1.6;
-        }
-    </style>
-</head>
-<body>
-
-<div class="container">
-    <!-- অর্ডার ফর্ম -->
-    <div class="card">
-        <h2>🎮 অর্ডার ফর্ম (Order Now)</h2>
-        <p class="sub-text">টপআপ করতে নিচের বিকাশ নম্বরে টাকা পাঠিয়ে ফর্মটি সঠিকভাবে পূরণ করুন অথবা সাপোর্টে যোগাযোগ করুন:</p>
-
-        <div class="payment-box">
-            <div class="payment-number">
-                bKash (Personal):<br>
-                <span id="payNum">01302788214</span>
-            </div>
-            <button type="button" class="copy-btn" onclick="copyNumber()">কপি<br>করুন</button>
-        </div>
-
-        <form id="orderForm" onsubmit="sendOrder(event)">
-            <div class="form-group">
-                <input type="number" id="uid" placeholder="আপনার গেম UID দিন (বাধ্যতামূলক)" required>
-            </div>
-
-            <div class="form-group">
-                <select id="packageSelect" required>
-                    <option value="25 Diamonds">25 Diamonds</option>
-                    <option value="50 Diamonds" selected>50 Diamonds</option>
-                    <option value="115 Diamonds">115 Diamonds</option>
-                    <option value="240 Diamonds">240 Diamonds</option>
-                    <option value="610 Diamonds">610 Diamonds</option>
-                    <option value="1240 Diamonds">1240 Diamonds</option>
-                    <option value="Weekly Lite">Weekly Lite</option>
-                    <option value="Weekly Membership">Weekly Membership</option>
-                    <option value="Monthly Membership">Monthly Membership</option>
-                    <option value="Level Up Pass">Level Up Pass</option>
-                    <option value="Evo Access (7 Days)">Evo Access (7 Days)</option>
-                    <option value="Evo Access (30 Days)">Evo Access (30 Days)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <input type="tel" id="senderNumber" placeholder="যে বিকাশ নম্বর থেকে টাকা পাঠিয়েছেন (বাধ্যতামূলক)" required>
-            </div>
-
-            <div class="form-group">
-                <input type="text" id="trxId" placeholder="Transaction ID (TrxID) দিন (বাধ্যতামূলক)" required>
-            </div>
-
-            <button type="submit" class="submit-btn">অর্ডার কনফার্ম করুন<br>(WhatsApp)</button>
-        </form>
-    </div>
-
-    <!-- ডায়মন্ড প্যাকেজ -->
-    <div class="section-title">💎 UID Diamond Packages</div>
-    <div class="grid">
-        <div class="pkg-box" onclick="selectPkg('25 Diamonds')">25 Diamonds</div>
-        <div class="pkg-box" onclick="selectPkg('50 Diamonds')">50 Diamonds</div>
-        <div class="pkg-box" onclick="selectPkg('115 Diamonds')">115 Diamonds</div>
-        <div class="pkg-box" onclick="selectPkg('240 Diamonds')">240 Diamonds</div>
-        <div class="pkg-box" onclick="selectPkg('610 Diamonds')">610 Diamonds</div>
-        <div class="pkg-box" onclick="selectPkg('1240 Diamonds')">1240 Diamonds</div>
-    </div>
-
-    <!-- মেম্বারশিপ ও পাস -->
-    <div class="section-title">👑 Membership & Pass</div>
-    <div class="grid">
-        <div class="pkg-box" onclick="selectPkg('Weekly Lite')">Weekly Lite</div>
-        <div class="pkg-box" onclick="selectPkg('Weekly Membership')">Weekly Membership</div>
-        <div class="pkg-box" onclick="selectPkg('Monthly Membership')">Monthly Membership</div>
-        <div class="pkg-box" onclick="selectPkg('Level Up Pass')">Level Up Pass</div>
-        <div class="pkg-box" onclick="selectPkg('Evo Access (7 Days)')">Evo Access (7 Days)</div>
-        <div class="pkg-box" onclick="selectPkg('Evo Access (30 Days)')">Evo Access (30 Days)</div>
-    </div>
-
-    <!-- সাপোর্ট সেকশন -->
-    <div class="card">
-        <h2>Customer Support & Payment</h2>
-        <p class="sub-text">প্যাকেজের বর্তমান দাম জানতে এবং পেমেন্ট বা যেকোনো সমস্যার জন্য সরাসরি আমাদের WhatsApp অথবা Telegram সাপোর্টে যোগাযোগ করুন। ডেলিভারি সময়: ৫-১৫ মিনিট।</p>
-        
-        <a href="https://wa.me" target="_blank" class="support-btn wa-btn">💬 WhatsApp সাপোর্ট</a>
-        <a href="https://t.me" target="_blank" class="support-btn tg-btn">✈️ Telegram সাপোর্ট</a>
-    </div>
-
-    <!-- ফুটার -->
-    <div class="footer">
-        © 2026 JR TLS TOP UP<br>
-        Independent fan-made top-up website • Not affiliated with Garena
-    </div>
-</div>
-
-<script>
-    const adminWhatsApp = "8801302788214"; 
-
-    function copyNumber() {
-        const num = document.getElementById("payNum").innerText;
-        navigator.clipboard.writeText(num);
-        alert("বিকাশ নম্বর কপি হয়েছে: " + num);
-    }
-
-    function selectPkg(pkgName) {
-        document.getElementById("packageSelect").value = pkgName;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function sendOrder(event) {
-        event.preventDefault();
-
-        const uid = document.getElementById("uid").value.trim();
-        const pkg = document.getElementById("packageSelect").value;
-        const sender = document.getElementById("senderNumber").value.trim();
-        const trx = document.getElementById("trxId").value.trim();
-
-        if (!uid || !sender || !trx) {
-            alert("দয়া করে সবগুলো বাধ্যতামূলক তথ্য সঠিকভাবে পূরণ করুন!");
-            return;
-        }
-
-        const message = `*নতুন টপআপ অর্ডার (JR TLS TOP UP)*%0A%0A` +
-                        `🎮 *UID:* ${uid}%0A` +
-                        `💎 *প্যাকেজ:* ${pkg}%0A` +
+window.open("https://wa.me/8801302788214?text="+encodeURIComponent(msg),"_blank");
+}
+</script>
+</body>
+</html>
